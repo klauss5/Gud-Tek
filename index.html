@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gud Tek · Receipt lab</title>
+<link rel="stylesheet" href="src/style.css">
+<main>
+<header><img src="assets/gud-tek.png" alt="Gud Tek"><span>RECEIPT LAB</span><strong>LOCAL DEMO</strong></header>
+<h1>Who sees what?</h1>
+<p>Compare two ways to display the same fictional transfer. Pick a viewer to see which fields appear on their receipt.</p>
+<label class="picker">Sample
+<select id="sample">
+<option value="0">Lunch</option>
+<option value="1">Name in memo</option>
+<option value="2">Empty memo</option>
+</select></label>
+<nav aria-label="View receipt as">
+<button data-role="observer" aria-pressed="true">Observer</button>
+<button data-role="sender" aria-pressed="false">Sender</button>
+<button data-role="recipient" aria-pressed="false">Recipient</button>
+</nav>
+<div class="grid">
+<section><h2>Role default</h2><dl id="public"></dl></section>
+<section><h2>Selected fields</h2><dl id="minimal"></dl></section>
+</div>
+<fieldset><legend>Include in JSON</legend>
+<div id="choices"></div></fieldset>
+<p id="summary" aria-live="polite"></p>
+<p id="warning" role="status" hidden></p>
+<div class="actions">
+<button id="reset">Reset this role</button>
+<button id="download">Download selected JSON</button>
+</div>
+<details><summary>Preview JSON</summary><pre id="preview"></pre></details>
+<details><summary>Inspect the original record</summary><pre id="original"></pre></details>
+<section class="studio">
+<h2>Display rules</h2>
+<p>Try a preset or edit the checkboxes above. Compare your choices with a saved snapshot. Only field names are saved in a rules file.</p>
+<div class="actions">
+<select id="preset" aria-label="Rule preset"></select>
+<button id="usePreset">Apply preset</button>
+<button id="undo">Undo</button><button id="redo">Redo</button>
+</div>
+<div class="scroll"><table>
+<thead><tr><th>Field</th><th>Observer</th><th>Sender</th><th>Recipient</th></tr></thead>
+<tbody id="matrix"></tbody></table></div>
+<p class="hint">A dash means the role cannot select this field.</p>
+<div class="actions">
+<button id="snapshot">Set current as baseline</button>
+<button id="revert">Restore baseline</button>
+<button id="matrixFile">Matrix CSV</button>
+</div>
+<h3>Changes from baseline</h3>
+<p id="delta" aria-live="polite"></p>
+<ul id="differences"></ul>
+<div id="impact"></div>
+<button id="impactFile">Download comparison</button>
+<details><summary>Save or import rules</summary>
+<p>Load a rules file to preview it. Apply only after reviewing the changes.</p>
+<div class="actions">
+<button id="saveRules">Save rules</button>
+<label class="upload">Load JSON<input type="file" id="loadRules" accept=".json,application/json"></label>
+</div>
+<label for="rulesText">Rules JSON</label>
+<textarea spellcheck="false" id="rulesText" rows="8"></textarea>
+<div class="actions">
+<button id="useCurrent">Insert current rules</button>
+<button id="validate">Preview changes</button>
+<button id="accept">Apply preview</button>
+</div>
+<p id="rulesStatus" role="status"></p><ul id="pending"></ul>
+</details>
+</section>
+<section class="audit">
+<h2>Batch review</h2>
+<p>Check all three roles against your current field choices. Name matching only finds literal text in visible memos.</p>
+<details><summary>Test another set of records</summary>
+<div class="actions">
+<select id="sampleSet" aria-label="Batch examples">
+<option value="basic">Three examples</option>
+<option value="names">Name matching edge cases</option>
+<option value="pagination">25 records</option>
+</select>
+<button id="insertExamples">Fill editor</button></div>
+<label for="source">JSON array · up to 100 sample records · use invented details only</label>
+<textarea spellcheck="false" id="source" rows="8"></textarea>
+<div class="actions"><button id="apply">Apply to batch</button><button id="restore">Use examples</button></div>
+<p role="alert" id="error"></p></details>
+<div class="actions">
+<select aria-label="Filter by role" id="filter">
+<option value="all">All roles</option>
+<option value="observer">Observer</option>
+<option value="sender">Sender</option>
+<option value="recipient">Recipient</option>
+</select>
+<label><input id="warnings" type="checkbox"> Warnings only</label></div>
+<p aria-live="polite" id="totals"></p>
+<div class="scroll"><table>
+<thead><tr><th>Row</th><th>Viewer</th><th>Included fields</th><th>Memo check</th></tr></thead>
+<tbody id="results"></tbody></table></div>
+<div class="actions"><button id="back">Previous</button><span id="page"></span>
+<button id="next">Next</button><button id="report">Export filtered report</button><button id="csv">Filtered CSV</button></div>
+</section>
+<footer>Display filtering only. All sample data stays visible in the source. No encryption, wallet connection or funds transfer.</footer>
+</main>
+<script src="src/policies.js"></script>
+<script src="src/views.js"></script>
+<script src="src/selection.js"></script>
+<script src="src/export.js"></script>
+<script src="src/review.js"></script>
+<script src="src/examples.js"></script>
+<script src="src/app.js"></script>
+</html>

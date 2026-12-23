@@ -1,0 +1,151 @@
+:root{color-scheme:dark;--gold:#ffbf26;--line:#39393e}
+body{margin:0;background:#19191c;color:#f7f5ef;font:16px/1.5 system-ui,sans-serif}
+main{width:min(900px,92%);margin:auto;padding:24px 0}
+header,nav{display:flex;align-items:center;gap:14px}
+header,footer{color:#aaaab1;font:13px/1.6 monospace}
+header{letter-spacing:.1em;border-bottom:1px solid var(--line);padding-bottom:12px}
+img{width:72px}
+strong{margin-left:auto;color:var(--gold)}
+h1{font-size:clamp(36px,6vw,66px);letter-spacing:-.05em;margin:28px 0 0}
+p{max-width:62ch;color:#c5c5ce;margin:8px 0 24px}
+nav{gap:6px;flex-wrap:wrap}
+button{color:inherit;background:transparent;font:inherit;border:1px solid var(--line);padding:8px 14px;border-radius:32px}
+button,summary{cursor:pointer}
+button[aria-pressed=true]{background:var(--gold);color:#171717}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:16px;margin:20px 0}
+section{padding:20px;background:#232327;border:1px solid var(--line);border-radius:16px}
+h2{font-size:20px;margin:0 0 16px}
+dl{display:grid;grid-template-columns:auto auto;margin:0;font-size:14px}
+dt,dd{padding:10px 0;border-top:1px solid var(--line)}
+dt{color:#bbbcc2}
+dd{text-align:right;margin:0;font-family:monospace}
+.hidden{color:#a6a6b0;font-style:italic}
+summary,#summary{color:var(--gold)}
+pre{overflow:auto}
+footer{margin-top:24px;border-top:1px solid var(--line);padding-top:16px}
+.picker,.actions,#choices{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:16px}
+select{font:inherit;background:#26262b;color:inherit;padding:6px;border:1px solid #52525a;border-radius:6px}
+fieldset{border:1px solid #45454c;border-radius:12px;margin:0;padding:12px 18px}
+legend{font-weight:600}
+#choices{margin:0;gap:10px 20px}
+input{accent-color:var(--gold);width:16px;height:16px;vertical-align:middle}
+#choices label{cursor:pointer}
+#download{background:var(--gold);color:#171717}
+#warning{border-left:3px solid var(--gold);padding-left:12px}
+details{margin-top:14px}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid white;outline-offset:3px}
+.audit{margin-top:32px}
+.audit textarea{box-sizing:border-box;width:100%;margin:12px 0;padding:12px;border:1px solid #494950;background:#19191c;color:inherit;font:14px monospace}
+.audit details{margin-bottom:20px}
+.audit summary{margin-bottom:12px}
+.scroll{overflow:auto}
+.audit table{border-collapse:collapse;text-align:left;width:100%;margin-bottom:20px;font-size:14px}
+.audit td,.audit th{padding:10px 12px;border-bottom:1px solid #44444a}
+.audit th{color:#c5c5ce}
+.audit td:last-child{min-width:120px}
+.audit .flag,#error{color:var(--gold)}
+button:disabled{opacity:.5;cursor:default}
+.studio {
+  margin-top: 32px;
+  padding: clamp(12px, 3vw, 26px);
+}
+.studio table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+.studio th, .studio td {
+  border-bottom: 1px solid var(--line);
+  padding: 8px;
+  font-size: 14px;
+}
+.studio th:first-child {
+  text-align: left;
+  min-width: 100px;
+}
+.studio .visible {
+  background: #ffbf2610;
+}
+.studio .unavailable {
+  color: #a0a0a4;
+}
+.studio .hint {
+  font-size: 13px;
+  margin: 10px 0 20px;
+}
+.studio h3 {
+  margin: 26px 0 8px;
+}
+.studio ul {
+  padding: 0;
+  list-style: none;
+  line-height: 1.9;
+}
+.added, .removed {
+  display: inline-block;
+  min-width: 75px;
+  font: 13px monospace;
+}
+.added {
+  color: #93dfbc;
+}
+.removed {
+  color: #ffb6a4;
+}
+#impact {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(204px, 100%), 1fr));
+  margin-bottom: 20px;
+}
+#impact article {
+  background: #1b1b1e;
+  padding: 16px;
+  border-radius: 12px;
+  font-variant-numeric: tabular-nums;
+}
+#impact h4 {
+  margin: 0 0 10px;
+  text-transform: capitalize;
+}
+#impact strong {
+  font-size: 22px;
+}
+#impact p {
+  margin: 6px 0;
+  font-size: 14px;
+}
+#rulesText {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  background: #17171a;
+  color: #ececee;
+  padding: 14px;
+  margin: 8px 0 14px;
+  border-radius: 8px;
+  resize: vertical;
+}
+.studio details {
+  padding-top: 14px;
+  border-top: 1px solid #44444a;
+}
+.upload {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.upload input {
+  width: min(230px, 100%);
+  height: auto;
+}
+#rulesStatus {
+  margin-bottom: 4px;
+  color: var(--gold);
+}
+@media (max-width: 480px) {
+  .studio .actions button { font-size: 14px; }
+  .studio th, .studio td { padding: 8px 4px; }
+  .studio .actions { gap: 8px; }
+}
